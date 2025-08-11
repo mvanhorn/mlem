@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Post3Snapshot: CacheIdentifiable, PostSnapshotProviding {
+public struct Post3Snapshot: CacheIdentifiable {
     // Won't change, but the corresponding models need to
     // be updated within the `update` method of Post2.
     public var post: Post2Snapshot
@@ -18,6 +18,16 @@ public struct Post3Snapshot: CacheIdentifiable, PostSnapshotProviding {
     public let crossPosts: [Post2Snapshot]
     
     public var cacheId: Int { post.cacheId }
+    
+//    public func merge(with snapshot: any PostSnapshotProviding) -> any PostSnapshotProviding {
+//        return self
+//    }
+}
+
+extension Post3Snapshot: PostSnapshotProviding {
+    public func merge(with snapshot: Post3Snapshot) -> Post3Snapshot {
+        return self
+    }
     
     public func merge(with snapshot: any PostSnapshotProviding) -> any PostSnapshotProviding {
         return self

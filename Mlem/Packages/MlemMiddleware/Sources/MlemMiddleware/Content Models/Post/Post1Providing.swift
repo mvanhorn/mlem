@@ -18,7 +18,12 @@ public protocol Post1Providing:
     PurgableProviding,
     ImagePrefetchProviding,
     Sharable,
-    FeedLoadable where FilterType == PostFilterType {
+    FeedLoadable,
+    AnyObject,
+    UpdateQueueable where FilterType == PostFilterType,
+                          BaseParent == any Post1Providing,
+                          UpgradeParent == any Post3Providing,
+                          Snapshot == any PostSnapshotProviding {
     var post1: Post1 { get }
     
     var id: Int { get }

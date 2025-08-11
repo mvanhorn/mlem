@@ -5,7 +5,12 @@
 //  Created by Eric Andrews on 2025-07-04.
 //
 
-public  protocol PostSnapshotProviding {
+public protocol PostSnapshotProviding: SnapshotProviding where Upgraded == Post3Snapshot {}
+
+extension PostSnapshotProviding {
     /// Combines this snapshot with the given snapshot, returning the highest possible tier snapshot. Prefers this snapshot's values.
-    func merge(with snapshot: any PostSnapshotProviding) -> any PostSnapshotProviding
+    func merge(with snapshot: any PostSnapshotProviding) -> any PostSnapshotProviding {
+        // TODO: NOW
+        return snapshot
+    }
 }

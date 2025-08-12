@@ -45,7 +45,7 @@ extension ApiClient {
         var reply2: Reply2Cache = .init()
         
         var message1: Message1Cache = .init()
-        var message2: Message2Cache = .init()
+        var messagej2: Message2Cache = .init()
         
         var imageUpload1: ImageUpload1Cache = .init()
         

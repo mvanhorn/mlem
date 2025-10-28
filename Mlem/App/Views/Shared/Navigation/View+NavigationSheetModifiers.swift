@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Theming
+import os
 
 private struct NavigationSheetModifier: ViewModifier {
     @Setting(\.appearance_palette) var colorPalette
@@ -24,6 +25,7 @@ private struct NavigationSheetModifier: ViewModifier {
         // This tomfoolery exists to prevent this view being subject to NavigationModel view updates, which caused #1492
         contentPickerTracker: @escaping () -> NavigationModel.ContentPickerTracker?
     ) {
+        Logger.dev.debug("Creating NavigationSheetModifier with nextLayer \(String(describing: nextLayer?.id))")
         self.nextLayer = nextLayer
         self.isTopSheet = isTopSheet
         self._shareInfo = shareInfo
@@ -35,6 +37,7 @@ private struct NavigationSheetModifier: ViewModifier {
         contentPickerTracker_()
     }
     
+    // swiftlint:disable:next function_body_length
     func body(content: Content) -> some View {
         content
             // https://stackoverflow.com/questions/69693871/how-to-open-share-sheet-from-presented-sheet
@@ -48,6 +51,12 @@ private struct NavigationSheetModifier: ViewModifier {
             )) {
                 if let nextLayer {
                     NavigationLayerView(layer: nextLayer, hasSheetModifiers: true)
+                        .onAppear {
+                            Logger.dev.debug("Layer appeared: \(String(describing: nextLayer.id))")
+                        }
+                        .onDisappear {
+                            Logger.dev.debug("Layer disappeared: \(String(describing: nextLayer.id))")
+                        }
                 }
             }
             .fullScreenCover(isPresented: Binding(
@@ -106,6 +115,7 @@ private struct NavigationSheetModifier: ViewModifier {
     
     func closeSheet() {
         if let nextLayer, let model = nextLayer.model {
+            Logger.dev.debug("Closing sheets above \(nextLayer.index)")
             model.closeSheets(aboveIndex: nextLayer.index)
         }
     }

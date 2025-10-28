@@ -50,6 +50,7 @@ struct NavigationLayerView: View {
                     .environment(\.isRootView, true)
             }
         }
+        .id(layer.id)
         .overlay(alignment: .top) {
             ToastOverlayView(
                 shouldDisplayNewToasts: layer.isToastDisplayer && hasSheetModifiers,

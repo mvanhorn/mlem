@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUI
+import os
 
 struct QuickSwitcherView: View {
     @Environment(\.scenePhase) var scenePhase

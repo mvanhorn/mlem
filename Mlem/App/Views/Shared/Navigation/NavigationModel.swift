@@ -7,12 +7,17 @@
 
 import PhotosUI
 import SwiftUI
+import os
 
 @Observable
 class NavigationModel {
     static let main: NavigationModel = .init()
     
-    private(set) var layers: [NavigationLayer] = .init()
+    private(set) var layers: [NavigationLayer] = .init() {
+        didSet {
+            Logger.dev.info("\(String(describing: self.layers.first?.id))")
+        }
+    }
     
     struct ShareInfo {
         let url: URL
@@ -55,6 +60,9 @@ class NavigationModel {
 
     @MainActor
     private func openSheet(_ page: NavigationPage, hasNavigationStack: Bool? = nil, isFullScreenCover: Bool) {
+        Logger.dev.debug("Opening sheet: \(String(describing: page))")
+        Logger.dev.debug("There are \(self.layers.count) layers")
+        
         guard Thread.isMainThread else {
             assertionFailure()
             ToastModel.main.add(.failure("Failed to open sheet"))
@@ -85,6 +93,7 @@ class NavigationModel {
             layer.model = nil
         }
         layers.removeLast(max(0, layers.count - index))
+        Logger.dev.debug("Finished closing sheets")
     }
     
     @MainActor

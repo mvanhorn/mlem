@@ -339,7 +339,7 @@ public protocol InstanceConnection {
     @discardableResult
     func subscribeToCommunity(id: Int, subscribe: Bool) async throws -> Community2Snapshot
     @discardableResult
-    func blockCommunity(id: Int, block: Bool) async throws -> Community2Snapshot
+    func  blockCommunity(id: Int, block: Bool) async throws -> Community2Snapshot
     
     @discardableResult
     func removeCommunity(

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 public extension LemmyConnection {
     func getCommunity(id: Int) async throws -> Community3Snapshot {
@@ -115,9 +116,11 @@ public extension LemmyConnection {
     
     @discardableResult
     func blockCommunity(id: Int, block: Bool) async throws -> Community2Snapshot {
+        Logger.dev.info("Blocking community (LemmyConnection")
         let response = try await performingForEndpoint { endpoint in
             LemmyUserBlockCommunityRequest(endpoint: endpoint, communityId: id, block: block)
         }
+        Logger.dev.info("Got response, returning")
         return try .init(from: response.communityView)
     }
     

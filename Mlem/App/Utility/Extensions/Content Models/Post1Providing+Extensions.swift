@@ -437,8 +437,15 @@ extension Post1Providing {
                 icon: Icons.block
             ),
             confirmationPrompt: showConfirmation ? "Really block this community?" : nil,
-            callback: api.canInteract(appState: appState) ? { @MainActor in self.self2?.community.toggleBlocked(feedback: feedback) } : nil
+            callback: api.canInteract(appState: appState) ? { @MainActor in self.tmp(feedback: feedback) } : nil
+        // { @MainActor in self.self2?.community.toggleBlocked(feedback: feedback) } : nil
         )
+    }
+    
+    private func tmp(feedback: Set<FeedbackType>) {
+        Task {
+            self.self2?.community.toggleBlocked(feedback: feedback)
+        }
     }
     
     func editAction(appState: AppState) -> BasicAction {

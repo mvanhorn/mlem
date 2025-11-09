@@ -6,12 +6,15 @@
 //
 
 import Foundation
+import os
 
 extension Community1: CacheIdentifiable {
     public var cacheId: Int { id }
     
     @MainActor
     func update(with community: Community1Snapshot, semaphore: UInt? = nil) {
+        Logger.dev.info("Performing Community1Update")
+        
         setIfChanged(\.updated, community.updated)
         setIfChanged(\.displayName, community.displayName)
         if community.allPropertiesPresent {
@@ -33,6 +36,8 @@ extension Community2: CacheIdentifiable {
     
     @MainActor
     func update(with snapshot: Community2Snapshot, semaphore: UInt? = nil) {
+        Logger.dev.info("Performing Community2Update")
+        
         setIfChanged(\.postCount, snapshot.postCount)
         setIfChanged(\.commentCount, snapshot.commentCount)
         setIfChanged(\.activeUserCount, snapshot.activeUserCount)

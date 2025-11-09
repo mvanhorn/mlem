@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 public enum StateManagerMergeType {
     /// Indicates displayedValue should be true when any merged value is true

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 /// Class providing caching behavior for models associated with API types
 class ApiTypeBackedCache<Content: CacheIdentifiable & AnyObject & ContentModel, ApiType: CacheIdentifiable>: CoreCache<Content> {
@@ -16,12 +17,15 @@ class ApiTypeBackedCache<Content: CacheIdentifiable & AnyObject & ContentModel, 
         isStale: Bool = false,
         semaphore: UInt? = nil
     ) -> Content {
+        Logger.dev.info("Getting model")
         if let item = retrieveModel(cacheId: apiType.cacheId) {
             if !isStale {
+                Logger.dev.info("Item is not stale, updating model")
                 updateModel(item, with: apiType, semaphore: semaphore)
             }
             return item
         }
+        Logger.dev.info("Item is stale :(")
         
         let newItem: Content = performModelTranslation(api: api, from: apiType)
         itemCache.put(newItem)

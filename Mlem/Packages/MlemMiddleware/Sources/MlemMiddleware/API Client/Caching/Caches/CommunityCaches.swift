@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 class Community1Cache: ApiTypeBackedCache<Community1, Community1Snapshot> {
     @MainActor
@@ -53,6 +54,7 @@ class Community2Cache: ApiTypeBackedCache<Community2, Community2Snapshot> {
     
     @MainActor
     override func updateModel(_ item: Community2, with snapshot: Community2Snapshot, semaphore: UInt? = nil) {
+        Logger.dev.info("Updating model")
         item.update(with: snapshot, semaphore: semaphore)
     }
 }

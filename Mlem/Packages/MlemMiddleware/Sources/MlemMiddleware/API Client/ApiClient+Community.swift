@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 public extension ApiClient {
     func decodeCommunity(_ data: Community1.CodedData) async throws -> Community1 {
@@ -151,7 +152,9 @@ public extension ApiClient {
     
     @discardableResult
     func blockCommunity(id: Int, block: Bool, semaphore: UInt? = nil) async throws -> Community2 {
+        Logger.dev.info("Blocking community (API)")
         let snapshot = try await repository.blockCommunity(id: id, block: block)
+        Logger.dev.info("Got snapshot, updating model")
         return await caches.community2.getModel(
             api: self,
             from: snapshot,

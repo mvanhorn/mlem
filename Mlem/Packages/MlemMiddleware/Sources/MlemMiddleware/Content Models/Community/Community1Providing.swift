@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 public protocol Community1Providing:
     CommunityStubProviding,
@@ -143,6 +144,7 @@ public extension Community1Providing {
     @discardableResult
     func updateBlocked(_ newValue: Bool) -> Task<StateUpdateResult, Never> {
         blockedManager.performRequest(expectedResult: newValue) { semaphore in
+            Logger.dev.info("Blocking community")
             try await self.api.blockCommunity(id: self.id, block: newValue, semaphore: semaphore)
         }
     }

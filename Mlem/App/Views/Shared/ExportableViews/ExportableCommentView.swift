@@ -47,6 +47,7 @@ struct ExportableCommentView: View {
             .environment(appState)
             .palette(colorPalette.palette)
             .environment(\.colorScheme, colorScheme)
+            .id(comments.last!.actorId)
     }
     
     var content: some View {
@@ -79,6 +80,9 @@ struct ExportableCommentView: View {
                 }
                 
                 CommentBodyView(comment: comment)
+                    .transaction { transaction in
+                        transaction.animation = nil
+                    }
                 
                 if showStats {
                     Divider()

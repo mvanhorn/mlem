@@ -65,9 +65,16 @@ struct ExportableCommentEditorView: View {
     
     // swiftlint:disable:next function_body_length
     func content(data: ExportableCommentData) -> some View {
-        ScrollView {
-            exportableComment(data: data)
-                .padding(.bottom, 200)
+        ScrollViewReader { scrollProxy in
+            ScrollView {
+                exportableComment(data: data)
+                    .padding(.bottom, 200)
+            }
+            .onChange(of: threadLength) {
+                withAnimation(.snappy) {
+                    scrollProxy.scrollTo(comments.first!.actorId, anchor: .center)
+                }
+            }
         }
         .presentationBackground(.themedGroupedBackground)
         .overlay(alignment: .bottom) {

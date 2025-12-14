@@ -73,6 +73,7 @@ struct ExportablePostEditorView: View {
     var exportablePost: some View {
         ExportablePostView(
             post: post,
+            showBody: true,
             appState: appState,
             colorScheme: overriddenColorScheme
         )

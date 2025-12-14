@@ -54,6 +54,7 @@ struct ExportableCommentView: View {
             if showPost {
                 ExportablePostView(
                     post: post,
+                    showBody: false,
                     appState: appState,
                     colorScheme: colorScheme
                 )

@@ -49,6 +49,7 @@ class SettingsValues: Codable { // swiftlint:disable:this type_body_length
     var comment_createImage_showPost: Bool
     var comment_createImage_showCreator: Bool
     var comment_createImage_showStats: Bool
+    var comment_createImage_showPostBody: Bool
     var comment_createImage_colorScheme: UIUserInterfaceStyle
     var community_showAvatar: Bool
     var community_showBanner: Bool
@@ -175,6 +176,7 @@ class SettingsValues: Codable { // swiftlint:disable:this type_body_length
         self.comment_createImage_showPost = try container.decodeIfPresent(Bool.self, forKey: ._comment_createImage_showPost) ?? true
         self.comment_createImage_showCreator = try container.decodeIfPresent(Bool.self, forKey: ._comment_createImage_showCreator) ?? true
         self.comment_createImage_showStats = try container.decodeIfPresent(Bool.self, forKey: ._comment_createImage_showStats) ?? true
+        self.comment_createImage_showPostBody = try container.decodeIfPresent(Bool.self, forKey: ._comment_createImage_showPostBody) ?? true
         self.comment_createImage_colorScheme = try container.decodeIfPresent(UIUserInterfaceStyle.self, forKey: ._comment_createImage_colorScheme) ?? .unspecified
         self.dev_developerMode = try container.decodeIfPresent(Bool.self, forKey: ._dev_developerMode) ?? false
         self.feed_default = try container.decodeIfPresent(ListingType.self, forKey: ._feed_default) ?? .subscribed
@@ -296,6 +298,7 @@ class SettingsValues: Codable { // swiftlint:disable:this type_body_length
         comment_createImage_showPost = otherValues.comment_createImage_showPost
         comment_createImage_showCreator = otherValues.comment_createImage_showCreator
         comment_createImage_showStats = otherValues.comment_createImage_showStats
+        comment_createImage_showPostBody = otherValues.comment_createImage_showPostBody
         comment_createImage_colorScheme = otherValues.comment_createImage_colorScheme
         community_showAvatar = otherValues.community_showAvatar
         community_showBanner = otherValues.community_showBanner
@@ -402,6 +405,7 @@ class SettingsValues: Codable { // swiftlint:disable:this type_body_length
         case _comment_createImage_showPost = "comment_createImage_showPost"
         case _comment_createImage_showCreator = "comment_createImage_showCreator"
         case _comment_createImage_showStats = "comment_createImage_showStats"
+        case _comment_createImage_showPostBody = "comment_createImage_showPostBody"
         case _comment_createImage_colorScheme = "comment_createImage_colorScheme"
         case _community_showAvatar = "community_showAvatar"
         case _community_showBanner = "community_showBanner"
@@ -511,6 +515,7 @@ class SettingsValues: Codable { // swiftlint:disable:this type_body_length
         self.comment_createImage_showPost = true // Added in 2.4
         self.comment_createImage_showCreator = true // Added in 2.4
         self.comment_createImage_showStats = true // Added in 2.4
+        self.comment_createImage_showPostBody = true // Added in 2.4
         self.comment_createImage_colorScheme = .unspecified // Added in 2.4
         self.community_showAvatar = settings.showCommunityAvatar
         self.community_showBanner = true // Removed in 2.0
@@ -584,3 +589,4 @@ class SettingsValues: Codable { // swiftlint:disable:this type_body_length
 }
 
 // swiftlint:enable line_length function_body_length file_length
+

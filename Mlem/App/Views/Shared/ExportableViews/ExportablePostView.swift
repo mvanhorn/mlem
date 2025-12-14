@@ -9,12 +9,15 @@ import MlemMiddleware
 import SwiftUI
 
 struct ExportablePostView: View {
+    @Environment(\.communityContext) private var communityContext: (any Community1Providing)?
+    
     @Setting(\.appearance_palette) var colorPalette
     @Setting(\.post_createImage_showCommunity) var showCommunity
     @Setting(\.post_createImage_showCreator) var showCreator
     @Setting(\.post_createImage_showStats) var showStats
     
     let post: any Post1Providing
+    let showBody: Bool
     
     // Anything environment-dependent must be passed in because ImageRenderer doesn't work with @Environment
     let appState: AppState
@@ -24,6 +27,7 @@ struct ExportablePostView: View {
     
     var animationHashValue: Int {
         var hasher = Hasher()
+        hasher.combine(showBody)
         hasher.combine(showCommunity)
         hasher.combine(showCreator)
         hasher.combine(showStats)
@@ -50,7 +54,15 @@ struct ExportablePostView: View {
                     .transition(.scale.combined(with: .opacity))
             }
             
-            LargePostBodyView(post: post, isPostPage: true, shouldBlur: false)
+            if showBody {
+                LargePostBodyView(post: post, isPostPage: true, shouldBlur: false)
+            } else {
+                post.taggedTitle(communityContext: communityContext)
+                    .foregroundStyle(.themedPrimary)
+                    .font(.headline)
+                    .symbolVariant(.fill)
+                    .imageScale(.small)
+            }
             
             if showCreator {
                 FullyQualifiedLabelView(post.creator_, labelStyle: .medium, showFlairs: false)

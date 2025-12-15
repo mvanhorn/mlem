@@ -68,12 +68,16 @@ struct ExportableCommentEditorView: View {
     func content(data: ExportableCommentData) -> some View {
         ScrollViewReader { scrollProxy in
             ScrollView {
-                exportableComment(data: data)
-                    .padding(.bottom, 200)
+                VStack(spacing: 0) {
+                    exportableComment(data: data)
+                        .padding(.bottom, 200)
+                }
             }
             .onChange(of: threadLength) {
-                withAnimation(.snappy) {
-                    scrollProxy.scrollTo(comments.first!.actorId, anchor: .center)
+                if let firstComment = comments.first {
+                    withAnimation(.snappy) {
+                        scrollProxy.scrollTo(firstComment.actorId, anchor: .center)
+                    }
                 }
             }
         }

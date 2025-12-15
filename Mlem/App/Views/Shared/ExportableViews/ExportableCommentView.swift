@@ -61,7 +61,7 @@ struct ExportableCommentView: View {
                     appState: appState,
                     colorScheme: colorScheme
                 )
-                .transition(.opacity)
+                .transition(.move(edge: .top).combined(with: .opacity))
             }
             
             ForEach(Array(comments.enumerated()), id: \.element.actorId) { index, comment in

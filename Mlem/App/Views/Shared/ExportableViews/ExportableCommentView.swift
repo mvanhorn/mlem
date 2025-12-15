@@ -13,6 +13,7 @@ struct ExportableCommentView: View {
     @Setting(\.comment_createImage_showPost) var showPost: Bool
     @Setting(\.comment_createImage_showCreator) var showCreator: Bool
     @Setting(\.comment_createImage_showStats) var showStats: Bool
+    @Setting(\.comment_createImage_showPostBody) var showPostBody: Bool
     @Setting(\.post_createImage_showCommunity) var postShowCommunity
     @Setting(\.post_createImage_showCreator) var postShowCreator
     @Setting(\.post_createImage_showStats) var postShowStats
@@ -30,10 +31,11 @@ struct ExportableCommentView: View {
     
     var animationHashValue: Int {
         var hasher = Hasher()
-        hasher.combine(showPost)
         hasher.combine(comments.count)
+        hasher.combine(showPost)
         hasher.combine(showCreator)
         hasher.combine(showStats)
+        hasher.combine(showPostBody)
         hasher.combine(postShowCommunity)
         hasher.combine(postShowCreator)
         hasher.combine(postShowStats)
@@ -55,11 +57,11 @@ struct ExportableCommentView: View {
             if showPost {
                 ExportablePostView(
                     post: post,
-                    showBody: false,
+                    showBody: showPostBody,
                     appState: appState,
                     colorScheme: colorScheme
                 )
-                .transition(.move(edge: .top).combined(with: .opacity))
+                .transition(.opacity)
             }
             
             ForEach(Array(comments.enumerated()), id: \.element.actorId) { index, comment in

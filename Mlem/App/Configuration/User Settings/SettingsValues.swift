@@ -589,4 +589,3 @@ class SettingsValues: Codable { // swiftlint:disable:this type_body_length
 }
 
 // swiftlint:enable line_length function_body_length file_length
-

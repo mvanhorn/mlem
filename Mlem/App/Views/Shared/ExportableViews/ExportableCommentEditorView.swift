@@ -19,6 +19,7 @@ struct ExportableCommentEditorView: View {
     @Setting(\.comment_createImage_showPost) var showPost: Bool
     @Setting(\.comment_createImage_showCreator) var showCreator: Bool
     @Setting(\.comment_createImage_showStats) var showStats: Bool
+    @Setting(\.comment_createImage_showPostBody) var showPostBody: Bool
     @Setting(\.comment_createImage_colorScheme) var overrideColorScheme: UIUserInterfaceStyle
     @Setting(\.post_createImage_showCommunity) var postShowCommunity
     @Setting(\.post_createImage_showCreator) var postShowCreator
@@ -121,6 +122,7 @@ struct ExportableCommentEditorView: View {
                             Toggle("Community", icon: .lemmy.community, isOn: $postShowCommunity)
                             Toggle("Creator", icon: .lemmy.person, isOn: $postShowCreator)
                             Toggle("Stats", icon: .lemmy.votes, isOn: $postShowStats)
+                            Toggle("Post Body", icon: .lemmy.textPost, isOn: $showPostBody)
                         }
                     }
                     

@@ -54,15 +54,19 @@ struct ExportablePostView: View {
                     .transition(.scale.combined(with: .opacity))
             }
             
-            if showBody {
-                LargePostBodyView(post: post, isPostPage: true, shouldBlur: false)
-            } else {
-                post.taggedTitle(communityContext: communityContext)
-                    .foregroundStyle(.themedPrimary)
-                    .font(.headline)
-                    .symbolVariant(.fill)
-                    .imageScale(.small)
+            Group {
+                if showBody {
+                    LargePostBodyView(post: post, isPostPage: true, shouldBlur: false)
+                } else {
+                    post.taggedTitle(communityContext: communityContext)
+                        .foregroundStyle(.themedPrimary)
+                        .font(.headline)
+                        .symbolVariant(.fill)
+                        .imageScale(.small)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
+            .transition(.move(edge: .top).combined(with: .opacity))
             
             if showCreator {
                 FullyQualifiedLabelView(post.creator_, labelStyle: .medium, showFlairs: false)

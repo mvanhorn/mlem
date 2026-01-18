@@ -7,7 +7,8 @@
 
 import Foundation
 
-public struct PostProperties: UnifiedPropertiesProviding {
+@Observable
+public class PostProperties: UnifiedPropertiesProviding {
     public typealias Snapshot = PostSnapshotProviding
     
     // From Post1Snapshot, guaranteed to always be present
@@ -50,41 +51,41 @@ public struct PostProperties: UnifiedPropertiesProviding {
     
     /// Updates this properties with the values from the given PostProperties, preferring the incoming values
     @MainActor
-    public mutating func update(with properties: Self) {
-        actorId = properties.actorId
-        id = properties.id
-        creatorId = properties.creatorId
-        communityId = properties.communityId
-        created = properties.created
-        title = properties.title
-        content = properties.content
-        linkUrl = properties.linkUrl
-        embed = properties.embed
-        nsfw = properties.nsfw
-        thumbnailUrl = properties.thumbnailUrl
-        updated = properties.updated
-        languageId = properties.languageId
-        altText = properties.altText
-        deleted = properties.deleted
-        removed = properties.removed
-        pinnedCommunity = properties.pinnedCommunity
-        pinnedInstance = properties.pinnedInstance
-        locked = properties.locked
+    public func update(with properties: PostProperties) {
+        setIfChanged(\.actorId, properties.actorId)
+        setIfChanged(\.id, properties.id)
+        setIfChanged(\.creatorId, properties.creatorId)
+        setIfChanged(\.communityId, properties.communityId)
+        setIfChanged(\.created, properties.created)
+        setIfChanged(\.title, properties.title)
+        setIfChanged(\.content, properties.content)
+        setIfChanged(\.linkUrl, properties.linkUrl)
+        setIfChanged(\.embed, properties.embed)
+        setIfChanged(\.nsfw, properties.nsfw)
+        setIfChanged(\.thumbnailUrl, properties.thumbnailUrl)
+        setIfChanged(\.updated, properties.updated)
+        setIfChanged(\.languageId, properties.languageId)
+        setIfChanged(\.altText, properties.altText)
+        setIfChanged(\.deleted, properties.deleted)
+        setIfChanged(\.removed, properties.removed)
+        setIfChanged(\.pinnedCommunity, properties.pinnedCommunity)
+        setIfChanged(\.pinnedInstance, properties.pinnedInstance)
+        setIfChanged(\.locked, properties.locked)
 
-        creator = properties.creator ?? creator
-        community = properties.community ?? community
-        commentCount = properties.commentCount ?? commentCount
-        unreadCommentCount = properties.unreadCommentCount ?? unreadCommentCount
-        creatorIsModerator = properties.creatorIsModerator ?? creatorIsModerator
-        creatorIsAdmin = properties.creatorIsAdmin ?? creatorIsAdmin
-        creatorBannedFromCommunity = properties.creatorBannedFromCommunity ?? creatorBannedFromCommunity
-        creatorBlocked = properties.creatorBlocked ?? creatorBlocked
-        votes = properties.votes ?? votes
-        saved = properties.saved ?? saved
-        read = properties.read ?? read
-        hidden = properties.hidden ?? hidden
+//        if (creator !== properties.creator) { creator = properties.creator }
+//        if (community !== properties.community) { community = properties.community }
+        setIfChanged(\.commentCount, properties.commentCount)
+        setIfChanged(\.unreadCommentCount, properties.unreadCommentCount)
+        setIfChanged(\.creatorIsModerator, properties.creatorIsModerator)
+        setIfChanged(\.creatorIsAdmin, properties.creatorIsAdmin)
+        setIfChanged(\.creatorBannedFromCommunity, properties.creatorBannedFromCommunity)
+        setIfChanged(\.creatorBlocked, properties.creatorBlocked)
+        setIfChanged(\.votes, properties.votes)
+        setIfChanged(\.saved, properties.saved)
+        setIfChanged(\.read, properties.read)
+        setIfChanged(\.hidden, properties.hidden)
         
-        crossPosts = properties.crossPosts ?? crossPosts
+        // setIfChanged(\.crossPosts, properties.crossPosts)
         
         if let creator, let creatorBannedFromCommunity {
             creator.person1.updateKnownCommunityBanState(id: communityId, banned: creatorBannedFromCommunity)
@@ -93,7 +94,7 @@ public struct PostProperties: UnifiedPropertiesProviding {
     
     /// Updates this properties with the values from the given PostProperties, preferring the current values
     @MainActor
-    public mutating func softUpdate(with properties: Self) {
+    public func softUpdate(with properties: PostProperties) {
         // all tier 1 properties ignored since guaranteed to be present already
         
         creator = creator ?? properties.creator
@@ -168,7 +169,7 @@ public struct PostProperties: UnifiedPropertiesProviding {
     }
     
     /// Constructs a PostProperties from a given snapshot, including external models
-    public init(snapshot: AnyPostSnapshot, creator: (any Person)?, community: (any Community)?, crossPosts: [Post]?) {
+    public convenience init(snapshot: AnyPostSnapshot, creator: (any Person)?, community: (any Community)?, crossPosts: [Post]?) {
         if let creator {
             switch snapshot {
             case let .post2(post2Snapshot):

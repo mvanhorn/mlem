@@ -63,7 +63,6 @@ public extension ApiClient {
             for community in ret {
                 if let subscribedCommunity = subscriptionInfo.communities.first(where: { $0.actorId == community.actorId }) {
                     community.subscription.addSibling(subscribedCommunity.subscription)
-                    // community.subscriptionManager.addSibling(subscribedCommunity.subscriptionManager)
                 }
                 // TODO: favorites
             }

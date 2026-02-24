@@ -163,7 +163,7 @@ public final class Community:
     /// Updates external models with relevant information from this Community's properties. Should be called in init and update.
     private func updateAuxiliaryModels(with properties: CommunityProperties) {
         // if subscription or favorited status changed, update API
-        if properties.subscription != self.subscription.value_ ||
+        if properties.subscription != self.subscriptionValue ||
             favorited != shouldBeFavorited {
             self.api.subscriptions?.updateCommunitySubscription(community: self)
         }
@@ -207,10 +207,16 @@ public extension Community {
         api.subscriptions?.isFavorited(self) ?? false
     }
     
+    /// Current value of the synthetic `subscription` property.
+    /// - Note: accessing this will trigger model upgrades!
+    var subscriptionValue: SubscriptionModel? {
+        subscription.value
+    }
+    
     /// - Note: will trigger fetch if subscription value not present
     var subscriptionTier: SubscriptionTier {
         if favorited { return .favorited }
-        if subscription.value?.subscribed ?? false { return .subscribed }
+        if subscriptionValue?.subscribed ?? false { return .subscribed }
         return .unsubscribed
     }
 }
@@ -243,7 +249,7 @@ public extension Community {
     // Subscribe
     
     var updateSubscribed: ((Bool) -> Void)? {
-        if let subscription = subscription.value {
+        if let subscription = subscriptionValue {
             return { self.updateSubscribed($0, subscription: subscription) }
         }
         return nil
@@ -272,7 +278,7 @@ public extension Community {
     // Favorite
     
     var updateFavorite: ((Bool) -> Void)? {
-        if let subscription = subscription.value {
+        if let subscription = subscriptionValue {
             return { self.updateFavorite($0, subscription: subscription) }
         }
         return nil

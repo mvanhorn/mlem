@@ -201,7 +201,7 @@ struct CommunityView: View {
     
     @ViewBuilder
     func subscribeButton(community: Community) -> some View {
-        if let subscription = community.subscription.value,
+        if let subscription = community.subscriptionValue,
            let updateSubscribed = community.updateSubscribed {
             Button {
                 if community.api.willSendToken {

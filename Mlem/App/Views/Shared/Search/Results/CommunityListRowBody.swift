@@ -146,7 +146,7 @@ struct CommunityListRowBody<Content: View>: View {
             icon = .lemmy.person
         }
         return HStack {
-            Text((community.subscription.value?.total ?? 0).abbreviated)
+            Text((community.subscriptionValue?.total ?? 0).abbreviated)
             Image(icon: icon)
                 .fontWeight(.semibold)
         }

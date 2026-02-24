@@ -41,7 +41,7 @@ extension SubscribeAction {
     static var label: ActionLabel { subscribeLabel }
 
     func createLabel(environment: EnvironmentValues) -> ActionLabel {
-        guard let subscription = entity.subscription.value  else {
+        guard let subscription = entity.subscriptionValue  else {
             return Self.subscribeLabel.withVisibility(.hidden)
         }
         if subscription.subscribed {
@@ -53,7 +53,7 @@ extension SubscribeAction {
 
     private func visibility(_ environment: EnvironmentValues) -> ActionVisiblity {
         guard entity.api.canInteract(appState: environment.appState),
-              entity.subscription.value != nil,
+              entity.subscriptionValue != nil,
               entity.updateSubscribed != nil else { return .hidden }
         return .enabled
     }
@@ -65,7 +65,7 @@ extension SubscribeAction {
     @MainActor
     func execute(environment: EnvironmentValues) {
         guard let updateSubscribed = entity.updateSubscribed,
-              let subscription = entity.subscription.value,
+              let subscription = entity.subscriptionValue,
               let updateFavorite = entity.updateFavorite else { return }
         environment.hapticManager.play(haptic: .lightSuccess, tier: .low)
         let wasFavorited = entity.favorited

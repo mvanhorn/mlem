@@ -23,13 +23,13 @@ struct CommunityDetailsView: View {
                 VStack(spacing: Constants.main.halfSpacing) {
                     Text("Subscribers")
                         .foregroundStyle(.themedSecondary)
-                    Text(community.subscription.value?.total ?? 0, format: .number)
+                    Text(community.subscriptionValue?.total ?? 0, format: .number)
                         .font(.title)
                         .fontWeight(.semibold)
-                        .contentTransition(.numericText(value: Double(community.subscription.value?.total ?? 0)))
-                        .animation(.default, value: Double(community.subscription.value?.total ?? 0))
+                        .contentTransition(.numericText(value: Double(community.subscriptionValue?.total ?? 0)))
+                        .animation(.default, value: Double(community.subscriptionValue?.total ?? 0))
                     
-                    if let localSubscriberCount = community.subscription.value?.local {
+                    if let localSubscriberCount = community.subscriptionValue?.local {
                         Text(localSubscriberCountText)
                             .contentTransition(.numericText(value: Double(localSubscriberCount)))
                             .animation(.default, value: Double(localSubscriberCount))
@@ -58,7 +58,7 @@ struct CommunityDetailsView: View {
     }
     
     var localSubscriberCountText: String {
-        guard let count = community.subscription.value?.local else { return "" }
+        guard let count = community.subscriptionValue?.local else { return "" }
         return .init(
             localized: .init(
                 "local.subscriber.count.text",

@@ -97,7 +97,7 @@ public class SubscriptionList {
     }
     
     func updateCommunitySubscription(community: Community) {
-        guard hasLoaded, let subscription = community.subscription.value else { return }
+        guard hasLoaded, let subscription = community.subscriptionValue else { return }
         if subscription.subscribed {
             if !communities.contains(community) {
                 addCommunity(community: community)

@@ -98,11 +98,9 @@ public class SyntheticValue<T: NewMergeableValue>: ValueProviding {
 
 /// Value that synthesizes multiple values from multiple sources
 @Observable
-public class SyntheticExpectedValue<T: NewMergeableValue>: SyntheticValue<T> {
-    /// Callback expected to update value_
-    let provideValue: () async throws -> Void
-    
-    override public var value: T? {
+public class SyntheticExpectedValue<T: NewMergeableValue>: ValueProviding {
+    public var value_: T?
+    public var value: T? {
         if value_ == nil {
             Task {
                 do {
@@ -123,9 +121,25 @@ public class SyntheticExpectedValue<T: NewMergeableValue>: SyntheticValue<T> {
         }
     }
     
+    /// Callback expected to update value_
+    let provideValue: () async throws -> Void
+    
+    // value synthesis
+    internal var siblings: NSMapTable<NSUUID, SyntheticExpectedValue> = .weakToWeakObjects()
+    let mergeType: ValueMergeType
+    
     init(value: T?, provideValue: @escaping () async throws -> Void, mergeType: ValueMergeType) {
+        self.value_ = value
         self.provideValue = provideValue
-        super.init(value: value, mergeType: mergeType)
+        self.mergeType = mergeType
+    }
+    
+    public func addSibling(_ sibling: SyntheticValue) {
+        siblings.setObject(sibling, forKey: sibling.uid)
+    }
+    
+    public func removeSibling(_ sibling: SyntheticValue) {
+        siblings.removeObject(forKey: sibling.uid)
     }
 }
 

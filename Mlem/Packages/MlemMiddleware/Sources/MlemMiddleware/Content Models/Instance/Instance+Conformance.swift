@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 // MARK: CacheIdentifiable
 
@@ -31,22 +32,32 @@ public extension Instance {
 public extension Instance {
     var blockedValue: Bool { blocked } // TODO: NOW replace with RealizedValueProviding, maybe tighten this logic
     
-    func updateBlocked(_ newValue: Bool, callback: ((Bool) -> Void)? = nil) {
+    func updateBlocked(_ newValue: Bool, using foreignApi: ApiClient?, callback: ((Bool) -> Void)? = nil) {
+        guard let api = foreignApi else {
+            assertionFailure("Cannot update instance block without foreign API")
+            callback?(false)
+            return
+        }
+        
+        Logger.dev.info("Using api \(String(describing: api.baseUrl))")
+        
         let oldValue = blocked
         blocked = newValue
         
         Task {
             await updateQueue.addItem { properties in
                 do {
-                    try await self.api.repository.blockInstance(instanceId: self.id, block: newValue)
+                    try await api.repository.blockInstance(instanceId: self.instanceId, block: newValue)
+                    Logger.dev.info("Blocked instance")
                     callback?(true)
                     if newValue {
-                        self.api.blocks?.instances[self.actorId] = self.id
+                        api.blocks?.instances[self.actorId] = self.id
                     } else {
-                        self.api.blocks?.instances.removeValue(forKey: self.actorId)
+                        api.blocks?.instances.removeValue(forKey: self.actorId)
                     }
                     return properties
                 } catch {
+                    Logger.dev.info("Failed! \(error.localizedDescription)")
                     self.blocked = oldValue
                     callback?(false)
                     throw error

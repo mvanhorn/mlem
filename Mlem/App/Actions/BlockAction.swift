@@ -214,10 +214,12 @@ extension BlockAction {
     }
 
     private func submit(entity: any Blockable, environment: EnvironmentValues) {
+        let api = entity is Instance ? environment.appState.activeSessions.first!.api : entity.api
+        
         let shouldBlock = !entity.blockedValue
-        entity.updateBlocked(shouldBlock) { didSucceed in
+        entity.updateBlocked(shouldBlock, using: api) { didSucceed in
             let toast = createToast(didBlock: shouldBlock, didSucceed: didSucceed) {
-                entity.updateBlocked(!shouldBlock, callback: nil)
+                entity.updateBlocked(!shouldBlock, using: api, callback: nil)
             }
             environment.toastModel?.add(toast)
         }

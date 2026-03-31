@@ -8,7 +8,7 @@
 import MlemMiddleware
 
 extension Blockable {
-    func toggleBlocked(feedback: Set<FeedbackType>, callback: ((Bool) -> Void)? = nil) {
+    func toggleBlocked(feedback: Set<FeedbackType>, using foreignApi: ApiClient? = nil, callback: ((Bool) -> Void)? = nil) {
         if feedback.contains(.toast) {
             if !blockedValue {
                 ToastModel.main.add(
@@ -16,7 +16,7 @@ extension Blockable {
                         "Blocked",
                         icon: .lemmy.block,
                         callback: {
-                            self.updateBlocked(false, callback: callback)
+                            self.updateBlocked(false, using: foreignApi ?? api, callback: callback)
                         },
                         color: .themedNegative
                     )
@@ -27,13 +27,13 @@ extension Blockable {
                         "Unblocked",
                         icon: .lemmy.unblock,
                         callback: {
-                            self.updateBlocked(true, callback: callback)
+                            self.updateBlocked(true, using: foreignApi ?? api, callback: callback)
                         },
                         color: .themedPrimary
                     )
                 )
             }
         }
-        updateBlocked(!blockedValue, callback: callback)
+        updateBlocked(!blockedValue, using: foreignApi ?? api, callback: callback)
     }
 }

@@ -30,21 +30,22 @@ public extension Community {
 public extension Community {
     var blockedValue: Bool { blocked.realizedValue }
     
-    func updateBlocked(_ newValue: Bool, callback: ((Bool) -> Void)? = nil) {
+    func updateBlocked(_ newValue: Bool, using foreignApi: ApiClient? = nil, callback: ((Bool) -> Void)? = nil) {
+        let api = foreignApi ?? self.api
         let oldValue = blocked.realizedValue
         blocked.value_ = newValue
         
         Task {
             await updateQueue.addItem {
                 do {
-                    let snapshot = try await self.api.repository.blockCommunity(id: self.id, block: newValue)
+                    let snapshot = try await api.repository.blockCommunity(id: self.id, block: newValue)
                     callback?(true)
                     if newValue {
-                        self.api.blocks?.communities[self.actorId] = self.id
+                        api.blocks?.communities[self.actorId] = self.id
                     } else {
-                        self.api.blocks?.communities.removeValue(forKey: self.actorId)
+                        api.blocks?.communities.removeValue(forKey: self.actorId)
                     }
-                    return await .init(api: self.api, snapshot: .community2(snapshot))
+                    return await .init(api: api, snapshot: .community2(snapshot))
                 } catch {
                     // need to manually roll back because blocked is not included in snapshot informatoin
                     self.blocked.value_ = oldValue

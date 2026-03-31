@@ -84,21 +84,22 @@ public extension Person {
 public extension Person {
     var blockedValue: Bool { blocked } // TODO: Unified Instance replace with RealizedValueProviding
     
-    func updateBlocked(_ newValue: Bool, callback: ((Bool) -> Void)? = nil) {
+    func updateBlocked(_ newValue: Bool, using foreignApi: ApiClient? = nil, callback: ((Bool) -> Void)? = nil) {
+        let api = foreignApi ?? self.api
         let oldValue = blocked
         blocked = newValue
         
         Task {
             await updateQueue.addItem {
                 do {
-                    let snapshot = try await self.api.repository.blockPerson(id: self.id, block: newValue)
+                    let snapshot = try await api.repository.blockPerson(id: self.id, block: newValue)
                     callback?(true)
                     if newValue {
-                        self.api.blocks?.people[self.actorId] = self.id
+                        api.blocks?.people[self.actorId] = self.id
                     } else {
-                        self.api.blocks?.people.removeValue(forKey: self.actorId)
+                        api.blocks?.people.removeValue(forKey: self.actorId)
                     }
-                    return await .init(api: self.api, snapshot: .person2(snapshot))
+                    return await .init(api: api, snapshot: .person2(snapshot))
                 } catch {
                     self.blocked = oldValue
                     callback?(false)

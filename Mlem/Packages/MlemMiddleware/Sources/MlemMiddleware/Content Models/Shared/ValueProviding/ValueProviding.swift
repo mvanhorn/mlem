@@ -17,3 +17,22 @@ public protocol ValueProviding<T> {
 public protocol RealizedValueProviding<T>: ValueProviding {
     var realizedValue: T { get }
 }
+
+public enum AnyRealizedValueProviding<T: MergeableValue>: RealizedValueProviding {
+    case simple(RealizedValue<T>)
+    case synthetic(SyntheticRealizedValue<T>)
+    
+    public var value: T? {
+        switch self {
+        case let .simple(value): value.value
+        case let .synthetic(value): value.value
+        }
+    }
+    
+    public var realizedValue: T {
+        switch self {
+        case let .simple(value): value.realizedValue
+        case let .synthetic(value): value.realizedValue
+        }
+    }
+}

@@ -6,7 +6,7 @@
 //
 
 public struct RealizedValue<T>: RealizedValueProviding {
-    private let value_: T
+    public var value_: T
     public var value: T? { value_ }
     public var realizedValue: T { value_ }
     

@@ -76,13 +76,11 @@ public extension Person {
 // MARK: Blockable
 
 public extension Person {
-    var blockedValue: Bool { blocked } // TODO: Unified Instance replace with RealizedValueProviding
-    
     var updateBlocked: ((Bool, ((Bool) -> Void)?) -> Void)? { self._updateBlocked }
     
     private func _updateBlocked(_ newValue: Bool, callback: ((Bool) -> Void)? = nil) {
-        let oldValue = blocked
-        blocked = newValue
+        let oldValue = blocked.realizedValue
+        blocked.value_ = newValue
         
         Task {
             await updateQueue.addItem {
@@ -96,7 +94,7 @@ public extension Person {
                     }
                     return await .init(api: self.api, snapshot: .person2(snapshot))
                 } catch {
-                    self.blocked = oldValue
+                    self.blocked.value_ = oldValue
                     callback?(false)
                     throw error
                 }

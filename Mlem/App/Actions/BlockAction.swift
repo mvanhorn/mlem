@@ -127,18 +127,18 @@ extension BlockAction {
 
     func createLabel(environment: EnvironmentValues) -> ActionLabel {
         let firstContent = content.first!
-        var blocked: Bool
+        var blocked: Bool?
         if let instance = firstContent as? Instance {
-            blocked = instance.blocked(from: environment.appState.firstSession.api) ?? instance.blockedValue
+            blocked = instance.blocked(from: environment.appState.firstSession.api)
         } else {
-            blocked = firstContent.blockedValue
+            blocked = firstContent.blocked.value
         }
         
         return Self.createLabel(
             relationship: self.relationship,
-            mode: blocked ? .unblock : .block,
+            mode: (blocked ?? false) ? .unblock : .block,
             contentType: availableContent.contentType
-        ).withVisibility(visibility(environment))
+        ).withVisibility(blocked == nil ? .hidden : visibility(environment))
     }
 
     private func visibility(_ environment: EnvironmentValues) -> ActionVisiblity {
@@ -195,7 +195,7 @@ extension BlockAction {
 
     @MainActor
     func execute(entity: any Blockable, environment: EnvironmentValues) {
-        if entity.blockedValue {
+        if entity.blocked.realizedValue {
             submit(entity: entity, environment: environment)
             return
         }
@@ -223,7 +223,7 @@ extension BlockAction {
 
     private func submit(entity: any Blockable, environment: EnvironmentValues) {
         if let updateBlocked = entity.updateBlocked {
-            let shouldBlock = !entity.blockedValue
+            let shouldBlock = !entity.blocked.realizedValue
             updateBlocked(shouldBlock) { didSucceed in
                 let toast = createToast(didBlock: shouldBlock, didSucceed: didSucceed) {
                     updateBlocked(!shouldBlock, nil)

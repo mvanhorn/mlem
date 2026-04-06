@@ -46,15 +46,15 @@ struct BlockListView: View {
             })
             switch selectedTab {
             case .people:
-                SearchResultsView(results: people.filter(\.blocked)) { person in
+                SearchResultsView(results: people.filter(\.blocked.realizedValue)) { person in
                     PersonListRow(person, showBlockStatus: false)
                 }
             case .communities:
-                SearchResultsView(results: communities.filter(\.blockedValue)) { community in
+                SearchResultsView(results: communities.filter(\.blocked.realizedValue)) { community in
                     CommunityListRow(community, showBlockStatus: false)
                 }
             case .instances:
-                SearchResultsView(results: instances.filter(\.blockedValue)) { instance in
+                SearchResultsView(results: instances.filter(\.blocked.realizedValue)) { instance in
                     InstanceListRow(instance, showBlockStatus: false)
                 }
             }

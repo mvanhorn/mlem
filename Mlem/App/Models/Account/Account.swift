@@ -44,7 +44,7 @@ enum AccountActivityState: Codable, Hashable {
 
 // Profile1Providing conformance
 extension Account {
-    var blockedValue: Bool { false }
+    var blocked: any RealizedValueProviding<Bool> { RealizedValue(false) }
 }
 
 extension Account {

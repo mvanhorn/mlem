@@ -48,12 +48,12 @@ public class BlockList {
         // bypasses queuing for blocked status
         for key in newPeopleKeys.subtracting(oldPeopleKeys) {
             if let id = blocks.people[key], let person = api.caches.person.retrieveModel(cacheId: id) {
-                person.blocked = true
+                person.blocked.set(true)
             }
         }
         for key in oldPeopleKeys.subtracting(newPeopleKeys) {
             if let id = people[key], let person = api.caches.person.retrieveModel(cacheId: id) {
-                person.blocked = false
+                person.blocked.set(false)
             }
         }
         
@@ -65,12 +65,12 @@ public class BlockList {
         // bypasses queuing for blocked status
         for key in newCommunitiesKeys.subtracting(oldCommunitiesKeys) {
             if let id = blocks.communities[key], let community = api.caches.community.retrieveModel(cacheId: id) {
-                community.blocked.value_ = true
+                community.blocked.set(true)
             }
         }
         for key in oldCommunitiesKeys.subtracting(newCommunitiesKeys) {
             if let id = communities[key], let community = api.caches.community.retrieveModel(cacheId: id) {
-                community.blocked.value_ = false
+                community.blocked.set(false)
             }
         }
         
@@ -81,12 +81,12 @@ public class BlockList {
 
         for key in newInstancesKeys.subtracting(oldInstancesKeys) {
             if let id = blocks.instances[key], let instance = api.caches.instance.retrieveModel(instanceId: id) {
-                instance.blocked = true
+                instance.blocked.set(true)
             }
         }
         for key in oldInstancesKeys.subtracting(newInstancesKeys) {
             if let id = instances[key], let instance = api.caches.instance.retrieveModel(instanceId: id) {
-                instance.blocked = false
+                instance.blocked.set(false)
             }
         }
 

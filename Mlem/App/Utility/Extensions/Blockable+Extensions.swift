@@ -9,18 +9,20 @@ import MlemMiddleware
 
 extension Blockable {
     var toggleBlocked: ((Set<FeedbackType>, ((Bool) -> Void)?) -> Void)? {
-        if let updateBlocked = self.updateBlocked {
-            return { toggleBlocked(updateBlocked: updateBlocked, feedback: $0, callback: $1) }
+        if let updateBlocked = self.updateBlocked,
+           let blocked = self.blocked.value {
+            return { toggleBlocked(blocked: blocked, updateBlocked: updateBlocked, feedback: $0, callback: $1) }
         }
         return nil
     }
 
     private func toggleBlocked(
+        blocked: Bool,
         updateBlocked: @escaping (Bool, ((Bool) -> Void)?) -> Void,
         feedback: Set<FeedbackType>,
         callback: ((Bool) -> Void)? = nil) {
         if feedback.contains(.toast) {
-            if !blockedValue {
+            if !blocked {
                 ToastModel.main.add(
                     .undoable(
                         "Blocked",
@@ -44,6 +46,6 @@ extension Blockable {
                 )
             }
         }
-        updateBlocked(!blockedValue, callback)
+        updateBlocked(!blocked, callback)
     }
 }

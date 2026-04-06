@@ -22,17 +22,13 @@ public extension Instance {
 // MARK: Blockable
 
 public extension Instance {
-    var blockedValue: Bool {
-        return blocked
-    } // TODO: NOW replace with RealizedValueProviding, tighten this logic
-    
     var updateBlocked: ((Bool, ((Bool) -> Void)?) -> Void)? {
         self.api.token == nil ? nil : self._updateBlocked
     }
     
     private func _updateBlocked(_ newValue: Bool, callback: ((Bool) -> Void)? = nil) {
-        let oldValue = blocked
-        blocked = newValue
+        let oldValue = blocked.realizedValue
+        blocked.set(newValue)
         
         Task {
             await updateQueue.addItem { properties in
@@ -46,7 +42,7 @@ public extension Instance {
                     }
                     return properties
                 } catch {
-                    self.blocked = oldValue
+                    self.blocked.set(oldValue)
                     callback?(false)
                     throw error
                 }
